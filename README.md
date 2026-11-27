@@ -1,60 +1,15 @@
 # my-inference-runner
 
-A GitHub Actions-based worker for running local language-model inference with `llama-cpp-python`.
+A GitHub Actions inference worker, not a separate end-user library. The client and maintained documentation are in [GH-INFERENCE](https://github.com/TanishC4444/GH-INFERENCE).
 
-## Overview
+## How it runs
 
-This repository contains the inference-side implementation used to download or reuse a configured GGUF model, execute a prompt, and persist the generated response for workflow consumption.
+The client dispatches `.github/workflows/inference.yml`, which loads a configured GGUF model, runs `run_inference.py`, and exposes output artifacts to the caller. Worker inputs and model settings are defined by that workflow.
 
-## Features
+## Maintenance
 
-- Local LLM inference through `llama-cpp-python`
-- GGUF model downloads with local caching
-- Configurable prompts and system messages
-- Configurable context, temperature, and output length
-- GitHub Actions-friendly environment configuration
+Keep this worker until client configuration and recent callers confirm it is unused. Removing a worker can break applications that refer to its exact repository name. No worker was deleted or newly dispatched during cleanup.
 
-## Prerequisites
+Source and workflow configuration were inspected. A new live inference run was not performed in this repository. Keep credentials in Actions secrets and avoid publishing prompts or outputs that contain private data.
 
-- Python compatible with `llama-cpp-python`
-- A supported model/runtime environment
-- `MODEL` and `PROMPT` environment variables
-
-## Quick Start
-
-```bash
-export MODEL=tinyllama
-export PROMPT="Explain recursion in simple terms."
-python run_inference.py
-```
-
-On Windows PowerShell:
-
-```powershell
-$env:MODEL="tinyllama"
-$env:PROMPT="Explain recursion in simple terms."
-python run_inference.py
-```
-
-## Configuration
-
-| Variable | Required | Description |
-|---|---|---|
-| `MODEL` | Yes | Configured model key |
-| `PROMPT` | Yes | User prompt |
-| `SYSTEM` | No | System message |
-| `MAX_TOKENS` | No | Maximum output tokens |
-| `TEMPERATURE` | No | Sampling temperature |
-| `N_CTX` | No | Context-window override |
-
-## Output
-
-The worker prints the response and writes it to `output.txt` for downstream automation.
-
-## Status
-
-Experimental inference worker.
-
-## License
-
-No separate license is currently specified in the repository.
+[Detailed project notes](docs/project-guide.md)
